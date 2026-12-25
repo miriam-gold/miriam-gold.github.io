@@ -1,0 +1,16 @@
+<header>
+{{ with .Site.Params.logo }}{{ with $.Resources.Get . }}{{ with .Fill "560x640 Top q84" }}
+<img src="{{ .RelPermalink }}" width="280" height="320" alt="Portrait of {{ $.Site.Title }}">
+{{ end }}{{ end }}{{ end }}
+<div class="name">
+<h1>{{ .Site.Title }}</h1>
+<p>PhD student, UC Berkeley</p>
+</div>
+<nav aria-label="Sections">
+<ul>
+<li><a href="#about">About</a></li>
+{{ with (partial "sections.html" .) }}<li><a href="#research">Research</a></li>{{ end }}
+<li><a href="{{ "pdf/cv.pdf" | relURL }}">CV</a></li>
+</ul>
+</nav>
+</header>

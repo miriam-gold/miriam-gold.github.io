@@ -1,0 +1,77 @@
+:root {
+  --spruce: #23373b; /* the panel */
+  --link: #1f6f78;   /* links outside the panel */
+}
+
+/* TeX Gyre Heros, a free Helvetica (see README) */
+@font-face { font-family: Heros; src: url(../fonts/heros-regular.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Heros; src: url(../fonts/heros-italic.woff2) format("woff2"); font-style: italic; font-display: swap; }
+@font-face { font-family: Heros; src: url(../fonts/heros-bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0 auto;
+  padding: 48px 32px 96px;
+  max-width: 992px;
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  column-gap: 64px;
+  align-items: start;
+  background: #fff;
+  color: #000;
+  font: 16px/1.55 Heros, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+a { color: var(--link); text-decoration: none; text-underline-offset: 0.12em; }
+a:hover { text-decoration: underline; }
+a:focus-visible, summary:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+
+h1, h2, h3, h4 { line-height: 1.2; }
+
+/* The panel */
+header { background: var(--spruce); color: #fff; }
+header a:focus-visible { outline-color: #fff; }
+.name { padding: 18px 20px 0; }
+h1 { margin: 0; font-size: 28px; line-height: 1.1; }
+.name p { margin: 12px 0 0; font-size: 14px; line-height: 1.4; }
+nav { padding: 20px 20px 24px; }
+nav ul { margin: 0; padding: 0; list-style: none; line-height: 1.6; }
+nav a { color: #fff; }
+header img { display: block; width: 100%; height: auto; }
+
+/* The page */
+h2 { margin: 0 0 14px; font-size: 24px; color: #222; }
+section { margin-bottom: 44px; scroll-margin-top: 32px; }
+section:last-child { margin-bottom: 0; }
+section > p { margin: 0 0 14px; }
+.group { scroll-margin-top: 32px; }
+.group + .group { margin-top: 36px; }
+h3 { margin: 0 0 10px; font-size: 18px; color: #494949; }
+article + article { margin-top: 28px; }
+h4 { margin: 0 0 5px; font-size: 16px; line-height: 1.25; color: #000; }
+article p { margin: 0; }
+summary { cursor: pointer; width: fit-content; }
+details p { margin: 6px 0 0; }
+
+@media (min-width: 800px) and (min-height: 740px) {
+  header { position: sticky; top: 48px; }
+}
+
+@media (max-width: 799px) {
+  body { display: block; padding: 0 0 64px; }
+  header { display: grid; grid-template-columns: minmax(0, 1fr) 38%; }
+  header img { grid-column: 2; grid-row: 1; height: 100%; object-fit: cover; object-position: 50% 0; }
+  .name { grid-column: 1; grid-row: 1; padding-bottom: 18px; }
+  nav { grid-column: 1 / -1; padding: 12px 20px 14px; }
+  nav ul { display: flex; flex-wrap: wrap; column-gap: 20px; line-height: 1.9; }
+  main { padding: 32px 20px 0; max-width: 640px; }
+  section { scroll-margin-top: 20px; }
+}
+
+@media print {
+  body { display: block; padding: 0; }
+  header { background: none; color: #000; position: static; }
+  nav, header img { display: none; }
+  .name { padding: 0 0 24px; }
+}

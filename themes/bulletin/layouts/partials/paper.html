@@ -1,0 +1,9 @@
+<article>
+<h4>{{ if .pdflink }}<a href="{{ .pdflink | relURL }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h4>
+{{ with .coauthors }}<p>with {{ . }}</p>{{ end }}
+{{ with .book }}<p><em>{{ . }}</em></p>{{ end }}
+{{ with .note }}<p>{{ . }}</p>{{ end }}
+{{ range .links }}<p><a href="{{ .url | relURL }}">{{ .text }}</a>{{ with .note }}: {{ . }}{{ end }}</p>
+{{ end }}
+{{ with .abstract }}<details><summary>Abstract</summary><p>{{ . }}</p></details>{{ end }}
+</article>

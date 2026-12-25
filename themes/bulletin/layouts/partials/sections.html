@@ -1,0 +1,12 @@
+{{- /* Research sections that have at least one paper, in page order. */ -}}
+{{- $out := slice -}}
+{{- $data := .Site.Data -}}
+{{- range (slice
+  (dict "id" "publications" "key" "publications" "title" "Publications")
+  (dict "id" "workingpapers" "key" "working_papers" "title" "Working papers")
+  (dict "id" "workinprogress" "key" "work_in_progress" "title" "Work in progress")) -}}
+  {{- $works := slice -}}
+  {{- range (index $data .key) -}}{{- with . -}}{{- range .works -}}{{- $works = $works | append (slice .) -}}{{- end -}}{{- end -}}{{- end -}}
+  {{- if $works -}}{{- $out = $out | append (slice (dict "id" .id "title" .title "works" $works)) -}}{{- end -}}
+{{- end -}}
+{{- return $out -}}

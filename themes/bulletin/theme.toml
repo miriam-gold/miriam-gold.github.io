@@ -1,0 +1,3 @@
+name = "Bulletin"
+description = "Single-page academic site: plain page, one dark spruce panel"
+min_version = "0.128.0"

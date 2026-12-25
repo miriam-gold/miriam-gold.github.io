@@ -1,7 +1,7 @@
 baseURL = "https://miriam-gold.github.io"
 # relativeURLs = true
 title = "Miriam Gold"
-theme = "academimal"
+theme = "bulletin"
 sectionPagesMenu = "main"
 defaultContentLanguage = "en"
 ignorefiles = [ "hugo_travis_ci", ".travis.yml" ]

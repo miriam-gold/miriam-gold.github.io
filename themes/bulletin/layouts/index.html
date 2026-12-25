@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ .Site.Title }}</title>
+<meta name="description" content="{{ .Site.Title }} is a PhD student in Agricultural and Resource Economics at the University of California, Berkeley.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+</head>
+<body>
+{{ partial "panel.html" . }}
+<main>
+<section id="about">
+<h2>About</h2>
+{{ with .GetPage "/sections/aboutme.md" }}{{ .Content }}{{ end }}
+{{ with .GetPage "/sections/contact.md" }}{{ .Content }}{{ end }}
+</section>
+{{ with (partial "sections.html" .) }}
+<section id="research">
+<h2>Research</h2>
+{{ range . }}
+<div class="group" id="{{ .id }}">
+<h3>{{ .title }}</h3>
+{{ range .works }}{{ partial "paper.html" . }}{{ end }}
+</div>
+{{ end }}
+</section>
+{{ end }}
+</main>
+</body>
+</html>
