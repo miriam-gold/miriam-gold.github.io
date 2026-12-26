@@ -7,4 +7,4 @@ I am a PhD student in [Agricultural and Resource Economics](https://are.berkeley
 
 Previously, I worked as a predoctoral researcher at the University of Chicago [Energy Policy Institute](https://epic.uchicago.edu/) and the [Urban Labs Energy & Environment Lab](https://urbanlabs.uchicago.edu/labs/energy-environment).
 
-__[CV](/pdf/cv.pdf)__ (Updated November 2026)
+__[CV](/pdf/cv.pdf)__ (Updated December 2026)
